@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>freee決算検討ツール</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>freee決算検討ツール</h1>
+            <p>freee APIと連携して決算検討を行います</p>
+        </header>
+
+        <div class="auth-section" id="authSection">
+            <h2>認証</h2>
+            <button id="authButton" class="btn btn-primary">freeeで認証</button>
+            <div id="authStatus" class="status"></div>
+        </div>
+
+        <div class="company-section" id="companySection" style="display: none;">
+            <h2>事業所選択</h2>
+            <select id="companySelect" class="select"></select>
+            <button id="selectCompanyButton" class="btn btn-primary">事業所を選択</button>
+        </div>
+
+        <div class="check-section" id="checkSection" style="display: none;">
+            <h2>決算検討</h2>
+            <div id="companyInfo" class="company-info" style="margin-bottom: 15px;"></div>
+            <div style="margin-bottom: 15px;">
+                <button id="checkButton" class="btn btn-primary">検討を実行</button>
+                <button id="logoutButton" class="btn btn-secondary" style="margin-left: 10px;">認証解除</button>
+            </div>
+            <div id="loading" class="loading" style="display: none;">
+                <div class="loading-text">処理中...</div>
+                <div class="progress-container" id="progressContainer" style="display: none;">
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <h2>検討結果</h2>
+            
+            <div class="summary" id="summary"></div>
+
+            <div class="ai-analysis" id="aiAnalysis" style="display: none;">
+                <h3>AI分析</h3>
+                <div id="aiAnalysisContent" class="ai-content"></div>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <button id="copyAllTable" class="btn btn-primary">すべてを一括でコピー（Googleドキュメント用）</button>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-button active" data-tab="bs">B/S検討</button>
+                <button class="tab-button" data-tab="pl">P/L検討</button>
+                <button class="tab-button" data-tab="cr">C/R検討</button>
+            </div>
+
+            <div class="tab-content active" id="bsTab">
+                <div style="margin-bottom: 10px;">
+                    <button id="copyBsTable" class="btn btn-secondary">表形式でコピー（Googleドキュメント用）</button>
+                </div>
+                <table id="bsTable">
+                    <thead>
+                        <tr>
+                            <th>勘定科目</th>
+                            <th>当期発生額</th>
+                            <th>検討事項</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="plTab">
+                <div style="margin-bottom: 10px;">
+                    <button id="copyPlTable" class="btn btn-secondary">表形式でコピー（Googleドキュメント用）</button>
+                </div>
+                <table id="plTable">
+                    <thead>
+                        <tr>
+                            <th>勘定科目</th>
+                            <th>当期発生額</th>
+                            <th>検討事項</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="crTab">
+                <div style="margin-bottom: 10px;">
+                    <button id="copyCrTable" class="btn btn-secondary">表形式でコピー（Googleドキュメント用）</button>
+                </div>
+                <table id="crTable">
+                    <thead>
+                        <tr>
+                            <th>勘定科目</th>
+                            <th>当期発生額</th>
+                            <th>検討事項</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="modal" id="explainModal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3 id="modalTitle"></h3>
+                <div id="modalContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
